@@ -82,4 +82,19 @@ describe('Diff', () => {
       ])
     );
   });
+
+  // YAML loaders turn unquoted timestamps into `Date` objects
+  test('Check that a changed date is reported', () => {
+    const before = { 'x-sunset': new Date('2025-01-01') };
+    const after = { 'x-sunset': new Date('2027-06-30') };
+
+    expect(generateDiff(before, after)).toStrictEqual([
+      {
+        action: 'edit',
+        path: '/x-sunset',
+        before: '2025-01-01T00:00:00.000Z',
+        after: '2027-06-30T00:00:00.000Z',
+      },
+    ]);
+  });
 });

@@ -142,13 +142,18 @@ export function removeCircularReferences(
   if (ancestorPath !== undefined) {
     return `[Circular ${ancestorPath || '/'}]`;
   }
+  // as `compare` does: a `Date`, which YAML loaders produce, has no own keys
+  const plain = typeof value.toJSON === 'function' ? value.toJSON() : value;
+  if (typeof plain !== 'object' || plain === null) {
+    return plain;
+  }
   ancestors.set(value, path);
-  const copy = Array.isArray(value)
-    ? value.map((item, index) =>
+  const copy = Array.isArray(plain)
+    ? plain.map((item, index) =>
       removeCircularReferences(item, `${path}/${index}`, ancestors)
     )
     : Object.fromEntries(
-      Object.entries(value).map(([key, item]) => [
+      Object.entries(plain).map(([key, item]) => [
         key,
         removeCircularReferences(
           item,
