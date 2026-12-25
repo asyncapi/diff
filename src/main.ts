@@ -38,7 +38,8 @@ export function diff(
     throw new TypeError('diff between different AsyncAPI version is not allowed');
   }
 
-  const standard = getStandardFromVersion(firstDocument);
+  // copy, so that an override applies to this call only
+  const standard = { ...getStandardFromVersion(firstDocument) };
 
   if (config.override) {
     if (typeof config.override !== 'object') {
