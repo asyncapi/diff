@@ -246,6 +246,16 @@ export const standard = {
     remove: breaking,
     edit: breaking,
   },
+  '/channels/*/messages/*/correlationId/description': {
+    add: nonBreaking,
+    remove: nonBreaking,
+    edit: nonBreaking,
+  },
+  '/channels/*/messages/*/correlationId/location': {
+    add: nonBreaking,
+    remove: breaking,
+    edit: breaking,
+  },
   '/channels/*/messages/*/contentType': {
     add: breaking,
     remove: breaking,
@@ -412,6 +422,46 @@ export const standard = {
     edit: breaking,
   },
   '/channels/*/parameters': {
+    add: breaking,
+    remove: breaking,
+    edit: breaking,
+  },
+  '/channels/*/parameters/*': {
+    add: nonBreaking,
+    remove: breaking,
+    edit: breaking,
+  },
+  '/channels/*/parameters/*/enum': {
+    add: nonBreaking,
+    remove: breaking,
+    edit: breaking,
+  },
+  '/channels/*/parameters/*/enum/*': {
+    add: nonBreaking,
+    remove: breaking,
+    edit: breaking,
+  },
+  '/channels/*/parameters/*/default': {
+    add: breaking,
+    remove: breaking,
+    edit: breaking,
+  },
+  '/channels/*/parameters/*/description': {
+    add: nonBreaking,
+    remove: nonBreaking,
+    edit: nonBreaking,
+  },
+  '/channels/*/parameters/*/examples': {
+    add: nonBreaking,
+    remove: nonBreaking,
+    edit: nonBreaking,
+  },
+  '/channels/*/parameters/*/examples/*': {
+    add: nonBreaking,
+    remove: nonBreaking,
+    edit: nonBreaking,
+  },
+  '/channels/*/parameters/*/location': {
     add: breaking,
     remove: breaking,
     edit: breaking,
